@@ -9,6 +9,8 @@ import Welcome from "./apps/Welcome";
 import AppIcon from "./components/AppIcon";
 import Dock from "./components/Dock";
 import Folder from "./components/Folder";
+import MenuBar from "./components/MenuBar";
+import Spotlight from "./components/Spotlight";
 import Window from "./components/Window";
 import { contact, wallpapers } from "./data/profile";
 import { work } from "./data/work";
@@ -29,6 +31,8 @@ function App({ path }) {
     arrange(path, onServer ? null : screen)
   );
   const [wallpaper, setWallpaper] = useState(0);
+  const [searching, setSearching] = useState(false);
+  const changeWallpaper = () => setWallpaper((wallpaper + 1) % wallpapers.length);
   const narrow = screen.width < NARROW;
   const visible = windows.filter((entry) => !entry.small);
   const front = visible.at(-1)?.id;
@@ -45,6 +49,17 @@ function App({ path }) {
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearching((old) => !old);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   // On a phone the back button closes the app in front.
@@ -110,7 +125,15 @@ function App({ path }) {
         />
       );
     }
-    if (kind === "folder") return <FolderView item={item} open={open} />;
+    if (kind === "folder") {
+      return (
+        <FolderView
+          item={item}
+          open={open}
+          swap={(next) => send({ type: "swap", id: entry.id, next })}
+        />
+      );
+    }
     if (kind === "welcome") return <Welcome open={open} />;
     if (kind === "about") return <AboutView />;
     if (kind === "process") return <ProcessView />;
@@ -133,7 +156,17 @@ function App({ path }) {
         ))}
       </div>
 
-      {narrow && <Welcome open={open} narrow />}
+      {narrow ? (
+        <Welcome open={open} narrow />
+      ) : (
+        <MenuBar
+          appName={front && describe(front, screen).title}
+          open={open}
+          search={() => setSearching(true)}
+          changeWallpaper={changeWallpaper}
+          closeAll={() => windows.forEach(({ id }) => send({ type: "close", id }))}
+        />
+      )}
 
       <ul className="icons">
         {icons.map(({ id, label, item }) => (
@@ -179,22 +212,20 @@ function App({ path }) {
           <a className="button" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
             WhatsApp me
           </a>
-          <button
-            type="button"
-            className="button is-plain"
-            onClick={() => setWallpaper((wallpaper + 1) % wallpapers.length)}
-          >
-            New wallpaper
+          <button type="button" className="button is-plain" onClick={() => setSearching(true)}>
+            Search
           </button>
         </footer>
       ) : (
         <Dock
           windows={windows}
-          front={front}
           press={press}
-          changeWallpaper={() => setWallpaper((wallpaper + 1) % wallpapers.length)}
+          search={() => setSearching(true)}
+          changeWallpaper={changeWallpaper}
         />
       )}
+
+      {searching && <Spotlight open={open} close={() => setSearching(false)} />}
     </main>
   );
 }

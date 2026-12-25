@@ -18,8 +18,8 @@ function Welcome({ open, narrow }) {
       </p>
       {!narrow && (
         <p className="hint">
-          Open a folder to watch my work. Every window can be moved, resized
-          and closed.
+          Open a folder to watch my work, or press ⌘K to search. Every window
+          can be moved, resized and closed.
         </p>
       )}
     </div>

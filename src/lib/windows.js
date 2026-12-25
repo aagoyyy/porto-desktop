@@ -2,10 +2,11 @@ import { about } from "../data/profile";
 import { work } from "../data/work";
 
 export const NARROW = 760; // below this the desktop turns into a phone
-export const DOCK = 84;
+export const TOP = 30; // menu bar
+export const DOCK = 88;
 
-const BAR = 44;
-const FOOT = 58;
+const BAR = 40;
+const FOOT = 52;
 
 // Every window is known by an id: "welcome", "about", "folder:<slug>" or
 // "video:<slug>:<number>". This works out its title, colour and first size.
@@ -15,7 +16,7 @@ export function describe(id, screen) {
 
   if (kind === "video") {
     const video = item.videos[number];
-    const room = screen.height - DOCK - BAR - FOOT - 60;
+    const room = screen.height - TOP - DOCK - BAR - FOOT - 50;
     const width = item.wide
       ? Math.min(640, screen.width * 0.5, (room * 16) / 9)
       : Math.min(320, (room * 9) / 16);
@@ -31,13 +32,13 @@ export function describe(id, screen) {
     };
   }
   if (kind === "folder") {
-    return { kind, item, title: item.title, color: item.color, width: 620, height: 470 };
+    return { kind, item, title: item.title, color: item.color, width: 780, height: 470 };
   }
   return {
-    welcome: { kind, title: "Welcome", color: "sky", width: 640, height: 484 },
+    welcome: { kind, title: "Welcome", color: "sky", width: 640, height: 470 },
     about: { kind, title: `About ${about.name.split(" ")[0]}`, color: "mint", width: 720, height: 540 },
-    process: { kind, title: "How I work", color: "lemon", width: 560, height: 470 },
-    contact: { kind, title: "Contact", color: "pink", width: 480, height: 424 },
+    process: { kind, title: "How I work", color: "lemon", width: 520, height: 440 },
+    contact: { kind, title: "Contact", color: "pink", width: 440, height: 500 },
     missing: { kind, title: "File not found", color: "pink", width: 420, height: 240 },
   }[kind];
 }
@@ -49,7 +50,7 @@ let serial = 0; // stays with a window for life, whatever it shows
 function place(id, screen, spot) {
   const size = describe(id, screen);
   const width = Math.min(size.width, screen.width - 24);
-  const height = Math.min(size.height, screen.height - DOCK - 20);
+  const height = Math.min(size.height, screen.height - TOP - DOCK - 16);
   serial += 1;
   return {
     key: serial,
@@ -57,7 +58,7 @@ function place(id, screen, spot) {
     width,
     height,
     x: clamp(spot.x, 12, screen.width - width - 12),
-    y: clamp(spot.y, 12, screen.height - DOCK - height),
+    y: clamp(spot.y, TOP + 8, screen.height - DOCK - height),
     big: false,
     small: false,
   };
@@ -89,13 +90,13 @@ export function arrange(path, screen) {
   const first = work.find(({ wide, videos }) => !wide && videos.length);
   const cinema = work.find(({ wide, videos }) => wide && videos.length);
   if (cinema && width > 1100) {
-    open.push(place(`video:${cinema.slug}:0`, screen, { x: width * 0.36, y: height * 0.44 }));
+    open.push(place(`video:${cinema.slug}:0`, screen, { x: width * 0.25, y: height * 0.46 }));
   }
   if (first) {
-    open.push(place(`video:${first.slug}:1`, screen, { x: width - 370, y: height * 0.07 }));
+    open.push(place(`video:${first.slug}:1`, screen, { x: width - 490, y: height * 0.08 }));
   }
-  open.push(place("welcome", screen, { x: width * 0.135, y: height * 0.075 }));
-  if (page) open.push(place(`folder:${page.slug}`, screen, { x: width * 0.24, y: height * 0.2 }));
+  open.push(place("welcome", screen, { x: width * 0.05, y: height * 0.09 }));
+  if (page) open.push(place(`folder:${page.slug}`, screen, { x: width * 0.16, y: height * 0.2 }));
   if (lost) open.push(place("missing", screen, { x: width / 2 - 210, y: height * 0.3 }));
   return open;
 }
@@ -117,7 +118,7 @@ export function reducer(windows, action) {
       const { width, height } = action.screen;
       return [
         ...windows,
-        place(id, action.screen, { x: width * 0.22 + step, y: height * 0.09 + step }),
+        place(id, action.screen, { x: width * 0.15 + step, y: height * 0.09 + step }),
       ];
     }
     case "front":
@@ -145,7 +146,7 @@ export function reducer(windows, action) {
       return windows.map((entry) => ({
         ...entry,
         x: clamp(entry.x, 12, width - Math.min(entry.width, width - 24) - 12),
-        y: clamp(entry.y, 12, height - DOCK - 60),
+        y: clamp(entry.y, TOP + 8, height - DOCK - 60),
       }));
     }
     default:

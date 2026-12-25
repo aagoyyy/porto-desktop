@@ -17,53 +17,132 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.06);
-  transition:
-    opacity 0.8s ease,
-    transform 1.6s var(--ease);
+  transition: opacity 0.9s ease;
 }
 
 .wallpaper img.is-on {
   opacity: 1;
-  transform: none;
+}
+
+/* MENU BAR */
+.menu-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  height: var(--top);
+  padding: 0 10px;
+  background: var(--glass);
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+}
+
+.menu {
+  position: relative;
+  height: 100%;
+}
+
+.menu-bar button {
+  height: 100%;
+  padding: 0 11px;
+  border-radius: 6px;
+}
+
+.menu:first-child > button {
+  font-weight: 700;
+}
+
+.menu > button:is(:hover, [aria-expanded="true"]),
+.menu-bar > button:hover {
+  background: rgb(0 0 0 / 0.1);
+}
+
+.menu ul {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 210px;
+  padding: 5px;
+  background: #f6f6f8;
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.28);
+}
+
+.menu li > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 5px 11px;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.menu li > :is(:hover, :focus-visible) {
+  color: #fff;
+  background: var(--blue);
+}
+
+.menu-app {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-bar > button {
+  display: grid;
+  place-items: center;
+}
+
+.menu-bar time {
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ICONS */
 .icons {
   position: absolute;
-  top: 18px;
-  left: 14px;
+  top: calc(var(--top) + 14px);
+  right: 12px;
   display: grid;
-  gap: 4px;
-  max-height: calc(100% - var(--dock) - 24px);
+  direction: rtl;
   grid-auto-flow: column;
-  grid-template-rows: repeat(auto-fill, 104px);
+  grid-template-rows: repeat(auto-fill, 100px);
+  height: calc(100% - var(--top) - var(--dock) - 20px);
 }
 
 .icons a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 124px;
-  height: 100px;
-  padding-top: 8px;
-  border-radius: 14px;
+  width: 112px;
+  height: 96px;
+  padding-top: 6px;
+  direction: ltr;
   text-align: center;
-  transition: background 0.2s ease;
-}
-
-.icons a:hover {
-  background: rgb(255 255 255 / 0.25);
 }
 
 .icons a > span:last-child {
   margin-top: 5px;
-  padding: 1px 9px;
-  background: rgb(255 255 255 / 0.92);
-  border-radius: 7px;
-  font-size: 14px;
+  padding: 1px 7px;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.75), 0 0 8px rgb(0 0 0 / 0.4);
+}
+
+.icons a:is(:hover, :focus-visible) > span:last-child {
+  background: var(--blue);
+  text-shadow: none;
 }
 
 .app-icon {
@@ -71,57 +150,80 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  background: var(--app);
-  border-radius: 15px;
-  transition: transform 0.35s var(--ease);
+  color: #fff;
+  background: linear-gradient(#5fb4ff, #0a6cf0);
+  border-radius: 13px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.22);
 }
 
 .app-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
 }
 
-:is(a, button):hover .app-icon {
-  transform: rotate(-7deg) scale(1.07);
+.for-process {
+  color: #f08a00;
+  background: #fff;
 }
 
+.for-about {
+  background: linear-gradient(#c9a27c, #8d6442);
+}
+
+.for-contact {
+  background: linear-gradient(#69e36d, #1fb53a);
+}
+
+.for-contact svg {
+  fill: currentColor;
+}
+
+.for-search {
+  color: #48484d;
+  background: linear-gradient(#fdfdfd, #d5d6db);
+}
+
+.for-wallpaper {
+  background: linear-gradient(#ff9b8a, #e8476a);
+}
+
+/* Folder with its first videos inside */
 .folder {
   position: relative;
   display: block;
-  width: 62px;
+  width: 60px;
   height: 52px;
-  perspective: 160px;
+  perspective: 170px;
 }
 
 .folder-back {
   position: absolute;
-  inset: 8px 0 0;
-  background: var(--app);
-  border-radius: 9px;
-  filter: brightness(0.78);
+  inset: 7px 0 2px;
+  background: #3fa3e8;
+  border-radius: 7px;
 }
 
 .folder-back::before {
   content: "";
   position: absolute;
-  top: -6px;
+  top: -5px;
   left: 0;
-  width: 28px;
-  height: 14px;
+  width: 25px;
+  height: 12px;
   background: inherit;
   border-radius: 6px 8px 0 0;
 }
 
 .folder img {
   position: absolute;
-  bottom: 8px;
-  left: 9px;
-  width: 25px;
-  height: 34px;
+  bottom: 9px;
+  left: 8px;
+  width: 23px;
+  height: 32px;
   object-fit: cover;
-  border: 2px solid #fff;
-  border-radius: 4px;
-  transition: transform 0.4s var(--ease);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: transform 0.35s var(--ease);
 }
 
 .folder img + img {
@@ -130,89 +232,103 @@
 
 .folder-front {
   position: absolute;
-  inset: 21px 0 0;
-  background: var(--app);
-  border-radius: 7px 7px 9px 9px;
+  inset: 17px 0 2px;
+  background: linear-gradient(#83ceff, #55b2f4);
+  border-radius: 5px 5px 7px 7px;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.18);
   transform-origin: bottom;
-  transition: transform 0.4s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 
-:is(a, button):is(:hover, :focus-visible) .folder img {
-  transform: translateY(-11px) rotate(-8deg);
+:is(a, button):is(:hover, :focus-visible) > .folder img,
+button:hover .dock-icon .folder img {
+  transform: translateY(-12px) rotate(-7deg);
 }
 
-:is(a, button):is(:hover, :focus-visible) .folder img + img {
-  transform: translateY(-14px) rotate(7deg);
+:is(a, button):is(:hover, :focus-visible) > .folder img + img,
+button:hover .dock-icon .folder img + img {
+  transform: translateY(-15px) rotate(6deg);
 }
 
-:is(a, button):is(:hover, :focus-visible) .folder-front {
-  transform: rotateX(-28deg);
+:is(a, button):is(:hover, :focus-visible) > .folder .folder-front,
+button:hover .dock-icon .folder .folder-front {
+  transform: rotateX(-26deg);
 }
 
 /* DOCK */
 .dock {
   position: absolute;
-  right: 14px;
-  bottom: 12px;
-  left: 14px;
+  bottom: 8px;
+  left: 50%;
   z-index: 100;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  height: calc(var(--dock) - 16px);
-  padding: 0 14px;
-  background: var(--paper);
-  border-radius: 20px;
+  align-items: flex-end;
+  gap: 10px;
+  height: 72px;
+  padding: 0 12px 10px;
+  background: rgb(246 246 248 / 0.42);
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 22px;
+  transform: translateX(-50%);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
 }
 
-.dock nav {
-  display: flex;
-  gap: 4px;
-}
-
-.dock nav button {
+.dock button {
   position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: center;
+  height: 52px;
+}
+
+.dock button:focus-visible {
+  outline-offset: 5px;
+  border-radius: 10px;
+}
+
+.dock-icon {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
-  width: 60px;
-  transition: transform 0.35s var(--ease);
+  width: 52px;
+  height: 52px;
+  transform-origin: bottom;
 }
 
-.dock nav button > :first-child {
-  scale: 0.82;
+.dock-icon .folder {
+  scale: 0.88;
 }
 
-.dock nav button:hover {
-  transform: translateY(-5px);
-}
-
-.dock nav button.is-open::after {
+.dock button.is-open::after {
   content: "";
   position: absolute;
-  bottom: 5px;
-  width: 6px;
-  height: 6px;
+  bottom: -7px;
+  width: 4px;
+  height: 4px;
   background: var(--ink);
-  border-radius: 6px;
-  transition: width 0.3s var(--ease);
+  border-radius: 4px;
 }
 
-.dock nav button.is-front::after {
-  width: 22px;
+.dock > i {
+  align-self: center;
+  width: 1px;
+  height: 46px;
+  background: rgb(0 0 0 / 0.22);
 }
 
 .dock-name {
   position: absolute;
-  bottom: calc(100% + 10px);
-  padding: 5px 12px;
-  color: #fff;
-  background: var(--ink);
-  border-radius: 8px;
+  bottom: 104px;
+  padding: 4px 12px;
+  background: #f6f6f8;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.24);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.15s ease;
   pointer-events: none;
 }
 
@@ -220,30 +336,101 @@
   opacity: 1;
 }
 
-.dock-end {
+/* SEARCH */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  padding: 17vh 16px 0;
+}
+
+.spotlight > div {
+  max-width: 620px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: rgb(248 248 250 / 0.94);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+.spotlight label {
   display: flex;
   align-items: center;
   gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
 }
 
-.dock-end > button {
+.spotlight input {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: 23px;
+}
+
+.spotlight input::placeholder {
+  color: #74747a;
+}
+
+.spotlight ul {
+  padding: 8px;
+}
+
+.spotlight li button {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.spotlight b {
+  font-weight: 600;
+}
+
+.spotlight small {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.spotlight .is-picked,
+.spotlight .is-picked small {
+  color: #fff;
+}
+
+.spotlight .is-picked {
+  background: var(--blue);
+}
+
+.spot-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  background: var(--mist);
-  border-radius: 12px;
-  transition: background 0.2s ease;
+  width: 38px;
+  height: 38px;
 }
 
-.dock-end > button:hover {
-  background: var(--lemon);
+.spot-icon > img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 7px;
 }
 
-.dock-end time {
-  font-size: 17px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.spot-icon > span {
+  scale: 0.64;
+}
+
+.spot-none {
+  padding: 16px;
+  color: var(--soft);
 }
 
 /* PHONE: a home screen, and every app fills it */
@@ -255,24 +442,61 @@
 }
 
 .phone > .welcome {
-  background: var(--paper);
-  border-radius: 24px;
+  background: rgb(248 248 250 / 0.86);
+  border-radius: 28px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
 .phone .icons {
   position: static;
+  direction: ltr;
   grid-auto-flow: row;
   grid-template-rows: none;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 12px 4px;
-  max-height: none;
-  margin: 22px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 4px;
+  height: auto;
+  margin: 24px 0;
 }
 
 .phone .icons a {
   width: 100%;
   height: auto;
-  padding: 8px 0;
+  padding: 0;
+}
+
+.phone .icons a > span:last-child {
+  font-size: 12px;
+}
+
+.phone .app-icon,
+.phone .icons .folder {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+}
+
+.phone .icons .folder {
+  background: rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.phone .icons .folder > span {
+  display: none;
+}
+
+.phone .icons .folder img {
+  bottom: 11px;
+  left: 9px;
+  width: 20px;
+  height: 40px;
+  border-radius: 5px;
+  transform: none;
+}
+
+.phone .icons .folder img + img {
+  left: 33px;
 }
 
 .phone-dock {
@@ -281,16 +505,13 @@
   gap: 10px;
   margin-top: auto;
   padding: 12px;
-  background: var(--paper);
-  border-radius: 24px;
+  background: rgb(246 246 248 / 0.5);
+  border-radius: 28px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
-@media (max-width: 1080px) {
-  .dock-end time {
-    display: none;
-  }
-
-  .dock nav button {
-    width: 54px;
-  }
+.phone-dock .button {
+  padding: 14px;
+  border-radius: 18px;
 }

@@ -1,16 +1,18 @@
-import { AtSign, ListChecks, Smile, UserRound } from "lucide-react";
+import { ListChecks, MessageCircle, Search, Smile, SwatchBook, UserRound } from "lucide-react";
 
 const icons = {
-  welcome: [Smile, "sky"],
-  about: [UserRound, "mint"],
-  process: [ListChecks, "lemon"],
-  contact: [AtSign, "pink"],
+  welcome: Smile,
+  about: UserRound,
+  process: ListChecks,
+  contact: MessageCircle,
+  search: Search,
+  wallpaper: SwatchBook,
 };
 
 function AppIcon({ kind }) {
-  const [Icon, color] = icons[kind];
+  const Icon = icons[kind];
   return (
-    <span className={`app-icon is-${color}`} aria-hidden="true">
+    <span className={`app-icon for-${kind}`} aria-hidden="true">
       <Icon strokeWidth={2} />
     </span>
   );

@@ -4,41 +4,23 @@
 @import "./apps.css";
 
 :root {
-  --ink: #16202c;
-  --paper: #ffffff;
-  --mist: #eaf0f6;
-  --soft: #55657a;
+  --ink: #1d1d1f;
+  --soft: #66666b;
+  --line: #e2e2e6;
+  --panel: #f3f3f5;
+  --blue: #0a6cf0;
+  --glass: rgb(246 246 248 / 0.72);
 
-  --pink: #ff9cc4;
-  --lemon: #ffdf4f;
-  --mint: #82e0ab;
-  --sky: #86c8ff;
-
-  --dock: 84px;
+  --top: 30px;
+  --dock: 88px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.is-pink {
-  --app: var(--pink);
-}
-
-.is-lemon {
-  --app: var(--lemon);
-}
-
-.is-mint {
-  --app: var(--mint);
-}
-
-.is-sky {
-  --app: var(--sky);
 }
 
 body {
   color: var(--ink);
-  background: #4d6377;
-  font-family: Onest, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
+  background: #6d7f8c;
+  font-family: -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", sans-serif;
+  font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -48,8 +30,8 @@ h2,
 h3,
 h4 {
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -60,39 +42,35 @@ button {
 
 .button {
   display: inline-block;
-  padding: 11px 20px;
+  padding: 9px 18px;
   color: #fff;
-  background: var(--ink);
-  border-radius: 12px;
+  background: var(--blue);
+  border-radius: 99px;
   font-weight: 600;
   text-align: center;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: filter 0.15s ease;
 }
 
 .button:hover {
-  color: var(--ink);
-  background: var(--lemon);
+  filter: brightness(1.12);
 }
 
 .button:active {
-  transform: scale(0.96);
+  filter: brightness(0.9);
 }
 
 .button.is-plain {
   color: var(--ink);
-  background: var(--mist);
+  background: #e6e6ea;
 }
 
 .button.is-plain:hover {
-  background: var(--lemon);
+  filter: brightness(0.95);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid #5ba2ff;
   outline-offset: 2px;
 }
 

@@ -1,69 +1,89 @@
-import { useEffect, useState } from "react";
-import { Image } from "lucide-react";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import AppIcon from "./AppIcon";
 import Folder from "./Folder";
-import { contact } from "../data/profile";
 import { work } from "../data/work";
 
-const names = { welcome: "Welcome", process: "How I work", about: "About", contact: "Contact" };
+const SIZE = 52;
+const spring = { stiffness: 380, damping: 28, mass: 0.4 };
 
-function Clock() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 5000);
-    return () => clearInterval(timer);
-  }, []);
+// Icons swell as the mouse comes near.
+function DockItem({ mouse, label, open, onClick, children }) {
+  const node = useRef(null);
+  const still = useReducedMotion();
+  const near = useTransform(mouse, (x) => {
+    if (still || x === null) return SIZE;
+    const box = node.current.getBoundingClientRect();
+    const distance = Math.min(1, Math.abs(x - box.left - box.width / 2) / 150);
+    return SIZE + 32 * (Math.cos(distance * Math.PI) + 1) * 0.5;
+  });
+  const width = useSpring(near, spring);
+  const scale = useTransform(width, (value) => value / SIZE);
+
   return (
-    <time suppressHydrationWarning>
-      {now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
-    </time>
+    <motion.button
+      type="button"
+      ref={node}
+      className={open ? "is-open" : undefined}
+      aria-label={label}
+      style={{ width }}
+      whileTap={{ y: -14 }}
+      onClick={onClick}
+    >
+      <motion.span className="dock-icon" style={{ scale }}>
+        {children}
+      </motion.span>
+      <span className="dock-name">{label}</span>
+    </motion.button>
   );
 }
 
-// Opens things, and brings back what was minimised.
-function Dock({ windows, front, press, changeWallpaper }) {
-  const entries = [
-    ["welcome", names.welcome],
-    ...work.map((item) => [`folder:${item.slug}`, item.title, item]),
-    ["process", names.process],
-    ["about", names.about],
-    ["contact", names.contact],
-  ];
-  // A folder also stands for the videos opened from it.
-  const isOpen = (id, item) =>
-    windows.some((entry) => entry.id === id || (item && entry.id.startsWith(`video:${item.slug}:`)));
+function Dock({ windows, press, search, changeWallpaper }) {
+  const mouse = useMotionValue(null);
+  const isOpen = (id, slug) =>
+    windows.some((entry) => entry.id === id || (slug && entry.id.startsWith(`video:${slug}:`)));
+  const app = (id, label) => (
+    <DockItem mouse={mouse} label={label} open={isOpen(id)} onClick={() => press(id)}>
+      <AppIcon kind={id} />
+    </DockItem>
+  );
 
   return (
-    <footer className="dock">
-      <nav aria-label="Apps">
-        {entries.map(([id, label, item]) => (
-          <button
-            type="button"
-            key={id}
-            className={`${isOpen(id, item) ? "is-open" : ""}${front === id ? " is-front" : ""}`}
-            aria-label={label}
-            onClick={() => press(id)}
-          >
-            {item ? <Folder item={item} /> : <AppIcon kind={id} />}
-            <span className="dock-name">{label}</span>
-          </button>
-        ))}
-      </nav>
-      <div className="dock-end">
-        <button type="button" aria-label="Change wallpaper" title="Change wallpaper" onClick={changeWallpaper}>
-          <Image size={22} />
-        </button>
-        <Clock />
-        <a
-          className="button"
-          href={`https://wa.me/${contact.whatsapp}`}
-          target="_blank"
-          rel="noopener noreferrer"
+    <nav
+      className="dock"
+      aria-label="Dock"
+      onPointerMove={(event) => event.pointerType === "mouse" && mouse.set(event.clientX)}
+      onPointerLeave={() => mouse.set(null)}
+    >
+      {app("welcome", "Welcome")}
+      {work.map((item) => (
+        <DockItem
+          key={item.slug}
+          mouse={mouse}
+          label={item.title}
+          open={isOpen(`folder:${item.slug}`, item.slug)}
+          onClick={() => press(`folder:${item.slug}`)}
         >
-          WhatsApp me
-        </a>
-      </div>
-    </footer>
+          <Folder item={item} />
+        </DockItem>
+      ))}
+      {app("process", "How I work")}
+      {app("about", "About")}
+      {app("contact", "Contact")}
+      <i />
+      <DockItem mouse={mouse} label="Search" onClick={search}>
+        <AppIcon kind="search" />
+      </DockItem>
+      <DockItem mouse={mouse} label="Change wallpaper" onClick={changeWallpaper}>
+        <AppIcon kind="wallpaper" />
+      </DockItem>
+    </nav>
   );
 }
 

@@ -1,6 +1,6 @@
 # Porto Desktop
 
-Portfolio of Yoga Imam Sumbadri, video editor, that behaves like a computer desktop: work sits in folders and videos open in windows that can be moved, resized, stacked and minimised. On a phone it turns into a home screen. Built with React, Vite and Framer Motion.
+Portfolio of Yoga Imam Sumbadri, video editor, that behaves like a Mac: a menu bar, a dock that swells under the mouse, folders of work, and videos in windows that can be moved, resized, stacked and minimised. `⌘K` searches everything. On a phone it turns into a home screen. It is a homage and is not affiliated with Apple. Built with React, Vite and Framer Motion.
 
 ## Run it
 
