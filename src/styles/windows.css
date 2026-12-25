@@ -1,0 +1,122 @@
+.windows {
+  position: absolute;
+  inset: 0 0 var(--dock);
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 18px;
+  outline: none;
+  box-shadow: 0 10px 28px rgb(10 20 32 / 0.24);
+  pointer-events: auto;
+}
+
+.window.is-front {
+  box-shadow: 0 26px 64px rgb(10 20 32 / 0.42);
+}
+
+.window-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 8px 0 16px;
+  background: var(--mist);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.2s ease;
+}
+
+.window-bar:active {
+  cursor: grabbing;
+}
+
+.window.is-front .window-bar {
+  background: var(--app);
+}
+
+.window-bar h2 {
+  flex: 1;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-bar button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  transition: background 0.15s ease;
+}
+
+.window-bar button:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.window-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.window-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.window-resize::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--soft);
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 5px;
+}
+
+.window.is-full {
+  border-radius: 0;
+}
+
+.phone .windows {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.phone .window-bar {
+  height: 58px;
+  touch-action: auto;
+}
+
+.phone .window-bar h2 {
+  font-size: 19px;
+}
+
+.phone .window-bar button {
+  width: 44px;
+  height: 44px;
+}
