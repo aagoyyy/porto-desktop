@@ -1,12 +1,16 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import AboutView from "./apps/AboutView";
+import CompareView from "./apps/CompareView";
 import ContactView from "./apps/ContactView";
 import FolderView from "./apps/FolderView";
 import ProcessView from "./apps/ProcessView";
+import TrashView from "./apps/TrashView";
 import VideoView from "./apps/VideoView";
 import Welcome from "./apps/Welcome";
 import AppIcon from "./components/AppIcon";
+import Boot from "./components/Boot";
+import ContextMenu from "./components/ContextMenu";
 import Dock from "./components/Dock";
 import Folder from "./components/Folder";
 import MenuBar from "./components/MenuBar";
@@ -15,6 +19,7 @@ import Window from "./components/Window";
 import { contact, wallpapers } from "./data/profile";
 import { work } from "./data/work";
 import { getMeta } from "./lib/meta";
+import { useTheme } from "./lib/theme";
 import { NARROW, arrange, describe, reducer } from "./lib/windows";
 
 const measure = () => ({
@@ -32,6 +37,8 @@ function App({ path }) {
   );
   const [wallpaper, setWallpaper] = useState(0);
   const [searching, setSearching] = useState(false);
+  const [menu, setMenu] = useState(null);
+  const [dark, switchTheme] = useTheme();
   const changeWallpaper = () => setWallpaper((wallpaper + 1) % wallpapers.length);
   const narrow = screen.width < NARROW;
   const visible = windows.filter((entry) => !entry.small);
@@ -106,6 +113,7 @@ function App({ path }) {
 
   const icons = [
     ...work.map((item) => ({ id: `folder:${item.slug}`, label: item.title, item })),
+    { id: "compare", label: "Before and after" },
     { id: "process", label: "How I work" },
     { id: "about", label: "About me" },
     { id: "contact", label: "Contact" },
@@ -138,6 +146,8 @@ function App({ path }) {
     if (kind === "about") return <AboutView />;
     if (kind === "process") return <ProcessView />;
     if (kind === "contact") return <ContactView />;
+    if (kind === "compare") return <CompareView />;
+    if (kind === "trash") return <TrashView />;
     return (
       <div className="missing">
         <p>This file was moved, renamed, or left on the cutting room floor.</p>
@@ -148,8 +158,17 @@ function App({ path }) {
     );
   };
 
+  const closeAll = () => windows.forEach(({ id }) => send({ type: "close", id }));
+
+  // Right-clicking the desktop itself, not something on it.
+  const onContextMenu = (event) => {
+    if (narrow || event.target.closest(".window, .dock, .menu-bar, .icons a, .spotlight, .menu-list")) return;
+    event.preventDefault();
+    setMenu({ x: event.clientX, y: event.clientY });
+  };
+
   return (
-    <main className={narrow ? "phone" : "desktop"}>
+    <main className={narrow ? "phone" : "desktop"} onContextMenu={onContextMenu}>
       <div className="wallpaper" aria-hidden="true">
         {wallpapers.map((src, i) => (
           <img key={src} className={i === wallpaper ? "is-on" : undefined} src={src} alt="" />
@@ -164,7 +183,9 @@ function App({ path }) {
           open={open}
           search={() => setSearching(true)}
           changeWallpaper={changeWallpaper}
-          closeAll={() => windows.forEach(({ id }) => send({ type: "close", id }))}
+          closeAll={closeAll}
+          dark={dark}
+          switchTheme={switchTheme}
         />
       )}
 
@@ -224,6 +245,22 @@ function App({ path }) {
           changeWallpaper={changeWallpaper}
         />
       )}
+
+      {menu && (
+        <ContextMenu
+          at={menu}
+          screen={screen}
+          close={() => setMenu(null)}
+          items={[
+            ["Change wallpaper", changeWallpaper],
+            [dark ? "Use light mode" : "Use dark mode", switchTheme],
+            ["Search", () => setSearching(true)],
+            ["Put windows back", () => send({ type: "reset", screen })],
+            ["Close all windows", closeAll],
+          ]}
+        />
+      )}
+      <Boot />
 
       {searching && <Spotlight open={open} close={() => setSearching(false)} />}
     </main>

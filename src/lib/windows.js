@@ -38,6 +38,8 @@ export function describe(id, screen) {
     welcome: { kind, title: "Welcome", color: "sky", width: 640, height: 470 },
     about: { kind, title: `About ${about.name.split(" ")[0]}`, color: "mint", width: 720, height: 540 },
     process: { kind, title: "How I work", color: "lemon", width: 520, height: 440 },
+    compare: { kind, title: "Before and after", color: "sky", width: 680, height: 40 + 382 + 62 },
+    trash: { kind, title: "Trash", color: "sky", width: 500, height: 400 },
     contact: { kind, title: "Contact", color: "pink", width: 440, height: 500 },
     missing: { kind, title: "File not found", color: "pink", width: 420, height: 240 },
   }[kind];
@@ -72,7 +74,7 @@ export function arrange(path, screen) {
     const ids = page
       ? [`folder:${page.slug}`]
       : path === "/"
-        ? ["welcome", ...work.map(({ slug }) => `folder:${slug}`), "process", "about", "contact"]
+        ? ["welcome", ...work.map(({ slug }) => `folder:${slug}`), "compare", "process", "about", "contact"]
         : ["missing"];
     const virtual = { width: 1440, height: 900 };
     return ids.map((id) => place(id, virtual, { x: 150, y: 40 }));
@@ -121,6 +123,8 @@ export function reducer(windows, action) {
         place(id, action.screen, { x: width * 0.15 + step, y: height * 0.09 + step }),
       ];
     }
+    case "reset":
+      return arrange("/", action.screen);
     case "front":
       return windows.at(-1)?.id === id ? windows : raise(windows);
     case "close":

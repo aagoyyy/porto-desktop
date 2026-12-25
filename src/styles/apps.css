@@ -64,11 +64,11 @@
 }
 
 .finder nav button:hover {
-  background: #e6e6ea;
+  background: var(--fill);
 }
 
 .finder nav button[aria-current] {
-  background: #d9d9df;
+  background: var(--pick);
   font-weight: 600;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .files button:hover {
-  background: #e9e9ee;
+  background: var(--fill);
 }
 
 .thumb {
@@ -374,7 +374,7 @@ li > button:hover .tick {
 .bubbles p {
   max-width: 84%;
   padding: 9px 15px;
-  background: #e8e8ec;
+  background: var(--fill);
   border-radius: 19px;
   font-size: 16px;
   line-height: 1.35;
@@ -406,6 +406,149 @@ li > button:hover .tick {
 
 .chat a:hover {
   filter: brightness(1.14);
+}
+
+[data-theme="dark"] .process-view h3 {
+  color: #ffa53d;
+}
+
+/* BEFORE AND AFTER */
+.compare {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.compare-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.compare-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare .after {
+  clip-path: inset(0 0 0 var(--at));
+}
+
+.compare.is-sample .before {
+  filter: grayscale(0.75) contrast(0.68) brightness(1.18);
+}
+
+.compare.is-sample .after {
+  filter: contrast(1.22) saturate(1.7) brightness(1.06);
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 11px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.68);
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tag.is-right {
+  right: 12px;
+  left: auto;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 40px;
+  margin-left: -20px;
+}
+
+.compare-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 19px;
+  width: 2px;
+  background: #fff;
+}
+
+.compare-handle svg {
+  position: absolute;
+  top: calc(50% - 20px);
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  color: #1d1d1f;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.compare p {
+  flex-shrink: 0;
+  padding: 18px 24px;
+  color: var(--soft);
+}
+
+.phone .compare-frame {
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+
+/* TRASH */
+.trash header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.trash header p {
+  color: var(--soft);
+}
+
+.trash .button {
+  padding: 5px 14px;
+  font-size: 14px;
+}
+
+.trash ul {
+  padding: 8px;
+}
+
+.trash li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.trash li:nth-child(odd) {
+  background: var(--panel);
+}
+
+.trash-end {
+  padding: 48px 24px;
+  font-size: 21px;
+  font-weight: 600;
+  text-align: center;
 }
 
 .missing {

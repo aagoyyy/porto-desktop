@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import {
   motion,
+  useAnimationControls,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -17,6 +18,7 @@ const spring = { stiffness: 380, damping: 28, mass: 0.4 };
 function DockItem({ mouse, label, open, onClick, children }) {
   const node = useRef(null);
   const still = useReducedMotion();
+  const hop = useAnimationControls();
   const near = useTransform(mouse, (x) => {
     if (still || x === null) return SIZE;
     const box = node.current.getBoundingClientRect();
@@ -33,10 +35,13 @@ function DockItem({ mouse, label, open, onClick, children }) {
       className={open ? "is-open" : undefined}
       aria-label={label}
       style={{ width }}
-      whileTap={{ y: -14 }}
-      onClick={onClick}
+      onClick={() => {
+        // A closed app hops while it opens.
+        if (!open && !still) hop.start({ y: [0, -22, 0, -9, 0], transition: { duration: 0.65 } });
+        onClick();
+      }}
     >
-      <motion.span className="dock-icon" style={{ scale }}>
+      <motion.span className="dock-icon" style={{ scale }} animate={hop}>
         {children}
       </motion.span>
       <span className="dock-name">{label}</span>
@@ -73,6 +78,7 @@ function Dock({ windows, press, search, changeWallpaper }) {
           <Folder item={item} />
         </DockItem>
       ))}
+      {app("compare", "Before and after")}
       {app("process", "How I work")}
       {app("about", "About")}
       {app("contact", "Contact")}
@@ -83,6 +89,7 @@ function Dock({ windows, press, search, changeWallpaper }) {
       <DockItem mouse={mouse} label="Change wallpaper" onClick={changeWallpaper}>
         <AppIcon kind="wallpaper" />
       </DockItem>
+      {app("trash", "Trash")}
     </nav>
   );
 }

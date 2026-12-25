@@ -5,14 +5,13 @@
 }
 
 .window {
-  --chrome: #ececef;
   position: absolute;
   top: 0;
   left: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #fff;
+  background: var(--page);
   border-radius: 13px;
   outline: none;
   box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.34), 0 10px 26px rgb(0 0 0 / 0.24);
@@ -46,7 +45,7 @@
 }
 
 .window:not(.is-front) .window-bar h2 {
-  color: #707076;
+  color: var(--soft);
 }
 
 .lights {
@@ -84,7 +83,7 @@
 }
 
 .window:not(.is-front) .lights:not(:hover) svg {
-  background: #cfcfd3;
+  background: #a9a9af;
 }
 
 .lights:hover svg,
@@ -152,5 +151,9 @@
 }
 
 .phone .is-video .lights button {
+  color: #7db7ff;
+}
+
+[data-theme="dark"] .phone .lights button {
   color: #7db7ff;
 }

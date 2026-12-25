@@ -1,10 +1,12 @@
-import { ListChecks, MessageCircle, Search, Smile, SwatchBook, UserRound } from "lucide-react";
+import { Contrast, ListChecks, MessageCircle, Search, Smile, SwatchBook, Trash2, UserRound } from "lucide-react";
 
 const icons = {
   welcome: Smile,
   about: UserRound,
   process: ListChecks,
   contact: MessageCircle,
+  compare: Contrast,
+  trash: Trash2,
   search: Search,
   wallpaper: SwatchBook,
 };

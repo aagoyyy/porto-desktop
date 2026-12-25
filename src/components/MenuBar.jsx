@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { Moon, Search, Sun } from "lucide-react";
 import { contact } from "../data/profile";
 import { work } from "../data/work";
 
@@ -17,7 +17,7 @@ function Clock() {
   );
 }
 
-function MenuBar({ appName, open, search, changeWallpaper, closeAll }) {
+function MenuBar({ appName, open, search, changeWallpaper, closeAll, dark, switchTheme }) {
   const [shown, setShown] = useState(null);
   const bar = useRef(null);
 
@@ -27,6 +27,7 @@ function MenuBar({ appName, open, search, changeWallpaper, closeAll }) {
       items: [
         ["About Yoga", () => open("about")],
         ["How I work", () => open("process")],
+        ["Before and after", () => open("compare")],
         ["Change wallpaper", changeWallpaper],
         ["Close all windows", closeAll],
       ],
@@ -75,7 +76,7 @@ function MenuBar({ appName, open, search, changeWallpaper, closeAll }) {
             {name}
           </button>
           {shown === i && (
-            <ul>
+            <ul className="menu-list">
               {items.map(([label, action]) => (
                 <li key={label}>
                   {typeof action === "string" ? (
@@ -108,6 +109,9 @@ function MenuBar({ appName, open, search, changeWallpaper, closeAll }) {
       <span className="menu-app">{appName}</span>
       <button type="button" aria-label="Search" onClick={search}>
         <Search size={15} strokeWidth={2.4} />
+      </button>
+      <button type="button" aria-label={dark ? "Light mode" : "Dark mode"} onClick={switchTheme}>
+        {dark ? <Sun size={15} strokeWidth={2.4} /> : <Moon size={15} strokeWidth={2.4} />}
       </button>
       <Clock />
     </header>

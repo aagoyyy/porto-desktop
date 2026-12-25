@@ -10,10 +10,31 @@
   --panel: #f3f3f5;
   --blue: #0a6cf0;
   --glass: rgb(246 246 248 / 0.72);
+  --dock-glass: rgb(246 246 248 / 0.42);
+  --page: #ffffff;
+  --chrome: #ececef;
+  --pop: #f6f6f8;
+  --fill: #e6e6ea;
+  --pick: #d9d9df;
 
   --top: 30px;
   --dock: 88px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f2f2f5;
+  --soft: #a6a6ad;
+  --line: #3b3b40;
+  --panel: #2a2a2d;
+  --glass: rgb(30 30 33 / 0.72);
+  --dock-glass: rgb(40 40 44 / 0.5);
+  --page: #1e1e20;
+  --chrome: #333337;
+  --pop: #2c2c30;
+  --fill: #424247;
+  --pick: #4b4b52;
 }
 
 body {
@@ -61,7 +82,7 @@ button {
 
 .button.is-plain {
   color: var(--ink);
-  background: #e6e6ea;
+  background: var(--fill);
 }
 
 .button.is-plain:hover {

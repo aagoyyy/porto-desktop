@@ -1,6 +1,6 @@
 # Porto Desktop
 
-Portfolio of Yoga Imam Sumbadri, video editor, that behaves like a Mac: a menu bar, a dock that swells under the mouse, folders of work, and videos in windows that can be moved, resized, stacked and minimised. `⌘K` searches everything. On a phone it turns into a home screen. It is a homage and is not affiliated with Apple. Built with React, Vite and Framer Motion.
+Portfolio of Yoga Imam Sumbadri, video editor, that behaves like a Mac: a menu bar, a dock that swells under the mouse, folders of work, and videos in windows that can be moved, resized, stacked and minimised. `⌘K` searches everything, right-clicking the desktop opens a menu, and dark mode follows the system. On a phone it turns into a home screen. It is a homage and is not affiliated with Apple. Built with React, Vite and Framer Motion.
 
 ## Run it
 
@@ -16,7 +16,7 @@ npm run dev
 | What | Where |
 | --- | --- |
 | The four folders and their videos | `src/data/work.js` |
-| Story, experience, tools, process, contact, wallpapers | `src/data/profile.js` |
+| Story, experience, tools, process, before and after, contact, wallpapers, jokes in the Trash | `src/data/profile.js` |
 | Videos and images | `public/` |
 | Which windows are open at the start | `arrange` in `src/lib/windows.js` |
 | Page titles and descriptions | `src/lib/meta.js` |

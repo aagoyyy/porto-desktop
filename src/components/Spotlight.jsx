@@ -22,6 +22,7 @@ const entries = [
     }))
   ),
   { id: "about", label: "About Yoga", type: "Experience and tools", icon: <AppIcon kind="about" /> },
+  { id: "compare", label: "Before and after", type: "Drag to compare", icon: <AppIcon kind="compare" /> },
   { id: "process", label: "How I work", type: "Three steps", icon: <AppIcon kind="process" /> },
   { id: "contact", label: "Contact", type: "WhatsApp, email and more", icon: <AppIcon kind="contact" /> },
 ];

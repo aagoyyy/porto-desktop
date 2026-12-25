@@ -28,6 +28,22 @@ export const about = {
 // Desktop backgrounds; the button in the dock goes through them.
 export const wallpapers = ["/sample/wall-sea.jpg", "/sample/wall-roof.jpg", "/sample/wall-light.jpg"];
 
+// Drag-to-compare picture. Use one frame before and after your edit.
+export const compare = {
+  before: "/sample/longform-1.jpg",
+  after: "/sample/longform-1.jpg",
+  isSample: true, // shows the same still, flattened, as the raw side
+};
+
+// Jokes in the Trash. They are not real files.
+export const trash = [
+  "final_final_v7_REAL.mp4",
+  "intro that lasts 20 seconds.mov",
+  "the song everyone uses.mp3",
+  "star wipe transition.ffx",
+  "make the logo bigger.psd",
+];
+
 export const steps = [
   {
     title: "Tell me the goal",
